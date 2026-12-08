@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #fbf7f1;
-  --color-cream: #f5eee5;
-  --color-beige: #ebdfd0;
-  --color-sand: #dccbb7;
-  --color-taupe: #a8968a;
-  --color-taupe-dark: #74655b;
-  --color-rose: #c9979a;
-  --color-rose-soft: #f2e1de;
-  --color-rose-mist: #f8eeec;
-  --color-burgundy: #7d3a4a;
-  --color-burgundy-dark: #5f2b38;
-  --color-ink: #3b302d;
-  --color-sage: #8f9d86;
+  --color-ivory: #fdf1ea;
+  --color-cream: #fbe3d9;
+  --color-beige: #f3cfc3;
+  --color-sand: #e7b39f;
+  --color-taupe: #9a5c40;
+  --color-taupe-dark: #74412c;
+  --color-rose: #e8707f;
+  --color-rose-soft: #fcd5d8;
+  --color-rose-mist: #fee8e7;
+  --color-burgundy: #c4313c;
+  --color-burgundy-dark: #9b2230;
+  --color-ink: #43271f;
+  --color-sage: #2f6b47;
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --radius-card: 1.5rem;
@@ -32,7 +32,7 @@ body {
 h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 500; letter-spacing: 0.005em; }
 
 @utility card {
-  @apply rounded-[var(--radius-card)] bg-white/70 border border-beige/80 shadow-[0_1px_2px_rgba(90,60,50,0.04),0_8px_24px_-12px_rgba(90,60,50,0.12)] p-5 animate-rise;
+  @apply rounded-[var(--radius-card)] bg-white/85 border border-beige shadow-[0_1px_2px_rgba(150,50,50,0.06),0_8px_24px_-12px_rgba(150,50,50,0.18)] p-5 animate-rise;
 }
 @utility card-soft {
   @apply rounded-[var(--radius-card)] bg-rose-mist border border-rose-soft p-5;

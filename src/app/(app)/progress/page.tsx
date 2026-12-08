@@ -101,11 +101,11 @@ export default function ProgressPage() {
         <C title={t("weight_trend")}>{charts.weight.length ? <LineChart points={charts.weight} unit=" kg" /> : none}</C>
         <C title={`${t("strength_progress")}${charts.topEx ? ` · ${EX_BY_ID[charts.topEx]?.name[lang]}` : ""}`}>{charts.strength.length ? <LineChart points={charts.strength} unit=" kg" /> : none}</C>
         <C title={t("protein_intake")}>{charts.protein.some((p) => p.value) ? <BarChart points={charts.protein} unit=" g" target={charts.pTarget} /> : none}</C>
-        <C title={t("hydration")}>{charts.water.some((p) => p.value) ? <BarChart points={charts.water} unit=" ml" target={profile.waterGoalMl} color="#a8968a" /> : none}</C>
+        <C title={t("hydration")}>{charts.water.some((p) => p.value) ? <BarChart points={charts.water} unit=" ml" target={profile.waterGoalMl} color="#b07a52" /> : none}</C>
         <C title={t("sleep_quality_chart")}>{charts.sleep.some((p) => p.value != null) ? <LineChart points={charts.sleep} unit=" h" target={profile.sleepGoalH} /> : none}</C>
-        <C title={t("energy_levels")}>{charts.energy.some((p) => p.value != null) ? <LineChart points={charts.energy} unit="/5" color="#c9979a" /> : none}</C>
-        <C title={t("consistency")}>{charts.consistency.some((p) => p.value) ? <BarChart points={charts.consistency} target={profile.trainingDays} color="#7d3a4a" maxBarWidth={36} /> : none}</C>
-        {profile.tracksCycle && <C title={t("symptoms_chart")}>{charts.symptoms.some((p) => p.value) ? <BarChart points={charts.symptoms} color="#c9979a" /> : none}</C>}
+        <C title={t("energy_levels")}>{charts.energy.some((p) => p.value != null) ? <LineChart points={charts.energy} unit="/5" color="#e8707f" /> : none}</C>
+        <C title={t("consistency")}>{charts.consistency.some((p) => p.value) ? <BarChart points={charts.consistency} target={profile.trainingDays} color="#c4313c" maxBarWidth={36} /> : none}</C>
+        {profile.tracksCycle && <C title={t("symptoms_chart")}>{charts.symptoms.some((p) => p.value) ? <BarChart points={charts.symptoms} color="#e8707f" /> : none}</C>}
       </div>
 
       <section className="card">

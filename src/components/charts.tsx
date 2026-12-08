@@ -22,10 +22,10 @@ function fmt(n: number) { return Math.abs(n) >= 100 ? Math.round(n).toString() :
 function Axis({ ticks, y, points, x }: { ticks: number[]; y: (v: number) => number; points: Pt[]; x: (i: number) => number }) {
   const every = Math.ceil(points.length / 7);
   return (
-    <g fontSize="10" fill="#a8968a">
+    <g fontSize="10" fill="#b07a52">
       {ticks.map((t, i) => (
         <g key={i}>
-          <line x1={PAD.l} x2={W - PAD.r} y1={y(t)} y2={y(t)} stroke="#ebdfd0" strokeDasharray={i === 0 ? "" : "2 4"} />
+          <line x1={PAD.l} x2={W - PAD.r} y1={y(t)} y2={y(t)} stroke="#f3cfc3" strokeDasharray={i === 0 ? "" : "2 4"} />
           <text x={PAD.l - 6} y={y(t) + 3} textAnchor="end">{fmt(t)}</text>
         </g>
       ))}
@@ -36,7 +36,7 @@ function Axis({ ticks, y, points, x }: { ticks: number[]; y: (v: number) => numb
   );
 }
 
-export function LineChart({ points, unit = "", target, color = "#7d3a4a" }: { points: Pt[]; unit?: string; target?: number; color?: string }) {
+export function LineChart({ points, unit = "", target, color = "#c4313c" }: { points: Pt[]; unit?: string; target?: number; color?: string }) {
   const [hover, setHover] = useState<number | null>(null);
   const has = points.some((p) => p.value != null);
   if (!has) return null;
@@ -54,12 +54,12 @@ export function LineChart({ points, unit = "", target, color = "#7d3a4a" }: { po
     <div className="relative">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" onMouseLeave={() => setHover(null)}>
         <Axis ticks={ticks} y={y} points={points} x={x} />
-        {target != null && <line x1={PAD.l} x2={W - PAD.r} y1={y(target)} y2={y(target)} stroke="#c9979a" strokeDasharray="5 5" />}
+        {target != null && <line x1={PAD.l} x2={W - PAD.r} y1={y(target)} y2={y(target)} stroke="#e8707f" strokeDasharray="5 5" />}
         {segs.map((d, i) => <path key={i} d={d} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />)}
         {points.map((p, i) => p.value != null && (
-          <circle key={i} cx={x(i)} cy={y(p.value)} r={hover === i ? 5 : 3.5} fill={color} stroke="#fbf7f1" strokeWidth="2" />
+          <circle key={i} cx={x(i)} cy={y(p.value)} r={hover === i ? 5 : 3.5} fill={color} stroke="#fdf1ea" strokeWidth="2" />
         ))}
-        {hover != null && <line x1={x(hover)} x2={x(hover)} y1={PAD.t} y2={H - PAD.b} stroke="#a8968a" strokeDasharray="2 3" />}
+        {hover != null && <line x1={x(hover)} x2={x(hover)} y1={PAD.t} y2={H - PAD.b} stroke="#b07a52" strokeDasharray="2 3" />}
         {points.map((_, i) => (
           <rect key={i} x={x(i) - (W / points.length) / 2} y={0} width={W / points.length} height={H} fill="transparent"
             onMouseEnter={() => setHover(i)} onTouchStart={() => setHover(i)} />
@@ -75,7 +75,7 @@ export function LineChart({ points, unit = "", target, color = "#7d3a4a" }: { po
   );
 }
 
-export function BarChart({ points, unit = "", target, color = "#c9979a", maxBarWidth = 22 }: { points: Pt[]; unit?: string; target?: number; color?: string; maxBarWidth?: number }) {
+export function BarChart({ points, unit = "", target, color = "#e8707f", maxBarWidth = 22 }: { points: Pt[]; unit?: string; target?: number; color?: string; maxBarWidth?: number }) {
   const [hover, setHover] = useState<number | null>(null);
   if (!points.some((p) => p.value)) return null;
   const { y, ticks } = scale(points, target, true);
@@ -96,7 +96,7 @@ export function BarChart({ points, unit = "", target, color = "#c9979a", maxBarW
               fill={color} opacity={hover == null || hover === i ? 1 : 0.55} />
           );
         })}
-        {target != null && <line x1={PAD.l} x2={W - PAD.r} y1={y(target)} y2={y(target)} stroke="#7d3a4a" strokeDasharray="5 5" strokeWidth="1.2" />}
+        {target != null && <line x1={PAD.l} x2={W - PAD.r} y1={y(target)} y2={y(target)} stroke="#c4313c" strokeDasharray="5 5" strokeWidth="1.2" />}
         {points.map((_, i) => (
           <rect key={i} x={x(i) - band / 2} y={0} width={band} height={H} fill="transparent" onMouseEnter={() => setHover(i)} onTouchStart={() => setHover(i)} />
         ))}

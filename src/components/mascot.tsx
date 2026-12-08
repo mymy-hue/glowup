@@ -50,7 +50,7 @@ export function Mascot({ size = 48, mood = "happy", className = "", bg = true, f
           <stop offset="0%" stopColor="#6b4a3a" /><stop offset="55%" stopColor="#2f201a" /><stop offset="100%" stopColor="#1e1411" />
         </radialGradient>
         <radialGradient id={f("bg")} cx="50%" cy="40%" r="65%">
-          <stop offset="0%" stopColor="#fdf6ee" /><stop offset="100%" stopColor="#f3e2dc" />
+          <stop offset="0%" stopColor="#fff4ee" /><stop offset="100%" stopColor="#f9cfd2" />
         </radialGradient>
         <pattern id={f("tartan")} width="8" height="8" patternUnits="userSpaceOnUse">
           <rect width="8" height="8" fill="#b84a48" />

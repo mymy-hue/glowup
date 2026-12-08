@@ -157,7 +157,7 @@ export default function Today() {
         </Link>
         <div className={`${tile} items-center`}>
           <span className="eyebrow self-start">{t("water")}</span>
-          <Ring value={water} max={profile.waterGoalMl} color="#a8968a"><span className="serif text-xl">{(water / 1000).toFixed(1)}<span className="text-xs text-taupe">/{profile.waterGoalMl / 1000} L</span></span></Ring>
+          <Ring value={water} max={profile.waterGoalMl} color="#b07a52"><span className="serif text-xl">{(water / 1000).toFixed(1)}<span className="text-xs text-taupe">/{profile.waterGoalMl / 1000} L</span></span></Ring>
           <div className="flex gap-1">{[250, 500].map((ml) => <button key={ml} className="chip !px-2.5 !py-0.5 !text-xs" onClick={() => addWater(ml)}>+{ml}</button>)}</div>
         </div>
         <button className={`${tile} text-left`} onClick={() => setCheckOpen(true)}>

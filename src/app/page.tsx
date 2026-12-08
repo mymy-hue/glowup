@@ -39,9 +39,9 @@ export default function Landing() {
           <p className="mt-5 max-w-sm text-lg text-taupe-dark serif italic">{t("tagline")}</p>
         </div>
         <svg className="absolute -right-24 -bottom-24 opacity-60" width="420" height="420" viewBox="0 0 200 200" aria-hidden>
-          <circle cx="100" cy="100" r="90" fill="none" stroke="#c9979a" strokeWidth="0.6" />
-          <circle cx="100" cy="100" r="70" fill="none" stroke="#c9979a" strokeWidth="0.6" />
-          <path d="M100 30 C130 70 130 130 100 170 C70 130 70 70 100 30Z" fill="none" stroke="#a8968a" strokeWidth="0.6" />
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#e8707f" strokeWidth="0.6" />
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#e8707f" strokeWidth="0.6" />
+          <path d="M100 30 C130 70 130 130 100 170 C70 130 70 70 100 30Z" fill="none" stroke="#b07a52" strokeWidth="0.6" />
         </svg>
         <p className="text-xs text-taupe max-w-sm">{t("privacy_note")}</p>
       </section>

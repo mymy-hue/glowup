@@ -59,7 +59,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const day = dayNumber(today, profile.startDate);
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[250px_1fr]">
-      <aside className="hidden md:flex sticky top-0 h-dvh flex-col border-r border-beige/70 bg-cream/50 px-5 py-7">
+      <aside className="hidden md:flex sticky top-0 h-dvh flex-col border-r border-beige bg-rose-mist/80 px-5 py-7">
         <Link href="/today" className="mb-8 block">
           <div className="serif text-2xl leading-tight text-burgundy">The Wellness<br /><em>Diary</em></div>
           <div className="eyebrow mt-2">{day >= 1 ? t("day_n", { n: day }) : profile.startDate}</div>

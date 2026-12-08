@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "The Wellness Diary",
   description: "A personal wellness, nutrition and fitness diary with Chic Chic, a gentle shih tzu coach.",
 };
-export const viewport: Viewport = { themeColor: "#fbf7f1", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#fdf1ea", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

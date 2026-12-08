@@ -78,14 +78,14 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
 }
 
 /** Circular progress ring. */
-export function Ring({ value, max, size = 88, stroke = 7, children, color = "#7d3a4a" }: { value: number; max: number; size?: number; stroke?: number; children?: React.ReactNode; color?: string }) {
+export function Ring({ value, max, size = 88, stroke = 7, children, color = "#c4313c" }: { value: number; max: number; size?: number; stroke?: number; children?: React.ReactNode; color?: string }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const pct = Math.max(0, Math.min(1, max ? value / max : 0));
   return (
     <div className="relative inline-grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="#ebdfd0" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="#f3cfc3" strokeWidth={stroke} fill="none" />
         <circle cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={stroke} fill="none" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - pct)} style={{ transition: "stroke-dashoffset 0.8s cubic-bezier(.2,.7,.2,1)" }} />
       </svg>
