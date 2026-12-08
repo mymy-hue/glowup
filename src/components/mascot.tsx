@@ -11,6 +11,8 @@ export function isFestive(d = new Date()): boolean {
   return m === 11 || (m === 0 && day <= 6);
 }
 
+const OVERSAMPLE = 4;
+
 export function Mascot({ size = 48, mood = "happy", className = "", bg = true, festive }: { size?: number; mood?: "happy" | "think" | "wink"; className?: string; bg?: boolean; festive?: boolean }) {
   const auto = useFestive();
   const xmas = festive ?? auto;
@@ -28,12 +30,13 @@ export function Mascot({ size = 48, mood = "happy", className = "", bg = true, f
       </g>
     );
   return (
-    <svg width={size} height={size} viewBox="0 0 120 120" className={className} role="img" aria-label="Chic Chic">
+    // Drawn 4x larger then scaled down, so the watercolour filters stay sharp on retina screens.
+    <span className={`block shrink-0 overflow-hidden ${className}`} style={{ width: size, height: size }} role="img" aria-label="Chic Chic">
+    <svg width={size * OVERSAMPLE} height={size * OVERSAMPLE} viewBox="0 0 120 120" aria-hidden style={{ transform: `scale(${1 / OVERSAMPLE})`, transformOrigin: "0 0", display: "block" }}>
       <defs>
         <filter id={f("wc")} x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="7" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d" />
-          <feGaussianBlur in="d" stdDeviation="0.35" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
         </filter>
         <filter id={f("fluff")} x="-15%" y="-15%" width="130%" height="130%">
           <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="3" result="n" />
@@ -133,6 +136,7 @@ export function Mascot({ size = 48, mood = "happy", className = "", bg = true, f
         </>
       )}
     </svg>
+    </span>
   );
 }
 
