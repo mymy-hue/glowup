@@ -1,6 +1,6 @@
 # The Wellness Diary
 
-A personal, multi-user wellness, nutrition and fitness diary with **Chic Chic**, a brown and white shih tzu AI coach.
+A personal, multi-user wellness, nutrition and fitness diary with **Chic Chic**, a white and caramel shih tzu AI coach.
 English and French, chosen per user. Every user creates an account and enters their own profile and data.
 
 ## What's inside
