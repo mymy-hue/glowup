@@ -10,7 +10,10 @@ import { createEntry, upsertDaily } from "./records";
 import { nowTimeIn, todayIn } from "./dates";
 import type { Entry, Profile } from "./types";
 
-export const MODEL = process.env.COACH_MODEL || "claude-opus-5-5";
+/** Model for the coach and photo analysis. Set ANTHROPIC_MODEL in the host's variables to change it (e.g. claude-sonnet-5-5 or claude-opus-5-5). */
+export const MODEL = process.env.ANTHROPIC_MODEL || process.env.COACH_MODEL || "claude-haiku-5-5";
+/** Server-side fallback is only offered on the larger models; Haiku rejects it. */
+const FALLBACK = /haiku/.test(MODEL) ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const };
 export const COACH_NAME = "Chic Chic";
 
 export function aiConfigured(): boolean {
@@ -156,10 +159,10 @@ function contextBlock(userId: string, profile: Profile) {
 
 /** Build message list: prior turns as plain text, latest turn with context + images. */
 function buildMessages(userId: string, profile: Profile, text: string, photoIds: string[]): Anthropic.Beta.BetaMessageParam[] {
-  const hist = chatHistory(userId, 30);
+  const hist = chatHistory(userId, 20);
   const msgs: Anthropic.Beta.BetaMessageParam[] = [];
   for (const h of hist) {
-    const t = (h.text || "") + (h.photoIds?.length ? `\n[${h.photoIds.length} photo(s) shared]` : "") + (h.logged?.length ? `\n[Logged: ${h.logged.join("; ")}]` : "");
+    const t = (h.text || "").slice(0, 1500) + (h.photoIds?.length ? `\n[${h.photoIds.length} photo(s) shared]` : "") + (h.logged?.length ? `\n[Logged: ${h.logged.join("; ")}]` : "");
     if (!t.trim()) continue;
     const last = msgs[msgs.length - 1];
     if (last && last.role === h.role && typeof last.content === "string") last.content += "\n\n" + t;
@@ -216,8 +219,7 @@ export async function* coachReply(userId: string, profile: Profile, text: string
       const stream = anthropic().beta.messages.stream({
         model: MODEL,
         max_tokens: 16000,
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
+        ...FALLBACK,
         output_config: { effort: "medium" },
         system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
         tools: TOOLS,
@@ -265,8 +267,7 @@ export async function coachOneShot(userId: string, profile: Profile, instruction
   const stream = anthropic().beta.messages.stream({
     model: MODEL,
     max_tokens: 16000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+    ...FALLBACK,
     output_config: { effort: "medium" },
     system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
     messages: [{ role: "user", content: `${contextBlock(userId, profile)}\n\n${extra ? extra + "\n\n" : ""}${instruction}` }],
@@ -308,8 +309,7 @@ ${description ? `User description: ${description}\n` : ""}If it is a nutrition l
   const stream = anthropic().beta.messages.stream({
     model: MODEL,
     max_tokens: 16000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+    ...FALLBACK,
     output_config: {
       effort: "medium",
       format: {

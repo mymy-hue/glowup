@@ -53,4 +53,4 @@ Serve it over HTTPS. Back up `DATA_DIR` and keep `DATA_ENCRYPTION_KEY` safe.
 
 ## Tech
 
-Next.js 16 (App Router), React 19, Tailwind CSS 4, SQLite (better-sqlite3), Zod, Anthropic TypeScript SDK (`claude-opus-5-5`, streaming, tool use for journal logging, structured output for photo estimates).
+Next.js 16 (App Router), React 19, Tailwind CSS 4, SQLite (better-sqlite3), Zod, Anthropic TypeScript SDK (default `claude-haiku-5-5`, set `ANTHROPIC_MODEL` to change it; streaming, tool use for journal logging, structured output for photo estimates).
