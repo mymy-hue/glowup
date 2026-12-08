@@ -76,7 +76,8 @@ export function buildCoachContext(uid: string, profile: Profile): string {
   lines.push(`Dietary needs: ${profile.dietary.join(", ") || "none"}${profile.dietaryNotes ? ` (${profile.dietaryNotes})` : ""}.`);
   lines.push(`Reference targets: protein ~${pTarget} g/day, water ~${profile.waterGoalMl} ml, ${profile.stepsGoal} steps, ${profile.sleepGoalH} h sleep. Calorie tracking ${profile.trackCalories ? "on" : "off (do not volunteer calorie numbers unless asked)"}.`);
   lines.push(`Training: ${profile.trainingDays} days/week, ${profile.experience}, trains at / enjoys: ${profile.equipment.map((e) => ACTIVITY_NAMES[e] ?? e).join(", ") || "unspecified"}.`);
-  const kd = profile.keyDates.map((k) => ({ ...k, next: nextOccurrence(k.date, today, !!k.recurring || k.kind === "birthday") }))
+  const holidays = [{ label: "Christmas", date: `${today.slice(0, 4)}-12-25`, recurring: true, kind: "other" }, { label: "New Year's Eve", date: `${today.slice(0, 4)}-12-31`, recurring: true, kind: "other" }];
+  const kd = [...holidays, ...profile.keyDates].map((k) => ({ ...k, next: nextOccurrence(k.date, today, !!k.recurring || k.kind === "birthday") }))
     .filter((k) => k.next >= today).map((k) => `${k.label} on ${k.next} (in ${diffDays(k.next, today)} days)`);
   if (kd.length) lines.push(`Key dates: ${kd.join("; ")}.`);
   lines.push("");

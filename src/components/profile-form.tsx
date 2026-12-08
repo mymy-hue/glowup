@@ -81,6 +81,12 @@ export function ProfileSection({ section, p, set }: { section: Section; p: Profi
     <div className="space-y-4">
       <p className="text-sm muted">{t("key_dates_sub")}</p>
       <ul className="space-y-2">
+        {([["🎄", t("christmas"), "25/12"], ["🥂", t("nye"), "31/12"]] as const).map(([icon, label, d]) => (
+          <li key={label} className="flex items-center justify-between rounded-2xl bg-rose-mist border border-rose-soft px-4 py-2.5">
+            <span><span className="mr-2">{icon}</span>{label} <span className="text-taupe text-sm">· {d} ↻</span></span>
+            <span className="eyebrow">{t("auto_date")}</span>
+          </li>
+        ))}
         {p.keyDates.map((k) => (
           <li key={k.id} className="flex items-center justify-between rounded-2xl bg-white/70 border border-beige px-4 py-2.5">
             <span><span className="mr-2">{k.kind === "wedding" ? "💍" : k.kind === "birthday" ? "🎂" : "✦"}</span>{k.label} <span className="text-taupe text-sm">· {k.date}{k.recurring ? " ↻" : ""}</span></span>
