@@ -25,7 +25,6 @@
 
 html { background: var(--color-ivory); }
 body {
-  background: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;

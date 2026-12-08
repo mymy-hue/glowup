@@ -130,7 +130,7 @@ export default function Today() {
       {/* Recommendations + Chic Chic */}
       <section className="card-soft animate-rise">
         <div className="flex gap-4">
-          <Mascot size={52} className="shrink-0" />
+          <Mascot size={72} className="shrink-0" />
           <div className="flex-1 min-w-0">
             <div className="eyebrow mb-2">{t("recommendations")}</div>
             <ul className="space-y-1.5 text-[15px]">{recs.slice(0, 4).map((r, i) => <li key={i} className="flex gap-2"><span className="text-rose">✦</span>{r}</li>)}</ul>
