@@ -61,7 +61,7 @@ const en = {
   phase_menstrual: "Menstrual", phase_follicular: "Follicular", phase_ovulatory: "Ovulatory", phase_luteal: "Luteal", phase_unknown: "Not enough data",
   cycle_day: "Cycle day {n}", next_period: "Next period around {d}", phase_disclaimer: "Phases are estimates based on your logs, never certain.",
   // coach
-  coach_title: "Chic Chic, your wellness pup", coach_intro: "Woof, hello! I'm Chic Chic, your little shih tzu coach. I can see today's meals, hydration, sleep, cycle estimate and your training plan, so just tell me how you feel or what you need.",
+  coach_title: "Chic Chic, your wellness pup", coach_intro: "*wags tail* Woof, hello! I'm Chic Chic, your fluffy shih tzu coach. Expert in snacks, naps and walkies, and in nutrition and training too. I can see today's meals, hydration, sleep, cycle estimate and your training plan, so just tell me how you feel or what you need. Belly rubs optional.",
   coach_ph: "Tell Chic Chic what you ate, how you feel, or ask anything…", send: "Send", attach_photo: "Add photo", thinking: "Chic Chic is thinking…",
   coach_logged: "Added to your diary: {s}", clear_chat: "Clear conversation", confirm_clear: "Clear the whole conversation? Your diary entries stay.",
   coach_err_auth: "The AI key is not valid. Please check the server configuration.", coach_err_rate: "Chic Chic needs a short break (rate limit). Try again in a minute.", coach_err: "Chic Chic couldn't answer just now. Please try again.",
@@ -182,7 +182,7 @@ const fr: Dict = {
   rec_ovulatory: "Phase ovulatoire estimée : on se sent souvent forte ; échauffez-vous bien.",
   phase_menstrual: "Menstruelle", phase_follicular: "Folliculaire", phase_ovulatory: "Ovulatoire", phase_luteal: "Lutéale", phase_unknown: "Pas assez de données",
   cycle_day: "Jour {n} du cycle", next_period: "Prochaines règles vers le {d}", phase_disclaimer: "Les phases sont des estimations à partir de vos saisies, jamais certaines.",
-  coach_title: "Chic Chic, votre toutou bien-être", coach_intro: "Ouaf, coucou ! Je suis Chic Chic, votre petit shih tzu coach. Je vois vos repas du jour, votre hydratation, votre sommeil, l'estimation de votre cycle et vos séances prévues : dites-moi simplement comment vous vous sentez ou ce qu'il vous faut.",
+  coach_title: "Chic Chic, votre toutou bien-être", coach_intro: "*remue la queue* Ouaf, coucou ! Je suis Chic Chic, votre shih tzu coach tout doux. Expert en goûters, siestes et balades, et aussi en nutrition et en sport. Je vois vos repas du jour, votre hydratation, votre sommeil, l'estimation de votre cycle et vos séances prévues : dites-moi simplement comment vous vous sentez ou ce qu'il vous faut. Les caresses sont en option.",
   coach_ph: "Dites à Chic Chic ce que vous avez mangé, comment vous vous sentez, ou posez une question…", send: "Envoyer", attach_photo: "Ajouter une photo", thinking: "Chic Chic réfléchit…",
   coach_logged: "Ajouté à votre journal : {s}", clear_chat: "Effacer la conversation", confirm_clear: "Effacer toute la conversation ? Vos entrées de journal restent.",
   coach_err_auth: "La clé IA n'est pas valide. Vérifiez la configuration du serveur.", coach_err_rate: "Chic Chic a besoin d'une petite pause. Réessayez dans une minute.", coach_err: "Chic Chic n'a pas pu répondre. Réessayez.",
