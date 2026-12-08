@@ -9,7 +9,7 @@ export async function api<T = unknown>(url: string, opts: { method?: string; bod
     cache: "no-store",
   });
   const data = await r.json().catch(() => ({}));
-  if (r.status === 401 && typeof window !== "undefined" && !url.startsWith("/api/auth")) window.location.assign("/");
+  if (r.status === 401 && typeof window !== "undefined" && !url.startsWith("/api/auth")) window.location.assign("/?expired=1");
   if (!r.ok) throw Object.assign(new Error(data.error || "error"), { status: r.status, data });
   return data as T;
 }

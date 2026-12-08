@@ -6,6 +6,19 @@ import { Mascot } from "@/components/mascot";
 import { defaultProfile, ProfileSection, SECTIONS, SECTION_TITLE } from "@/components/profile-form";
 import { api, clean } from "@/lib/api";
 import type { Profile } from "@/lib/types";
+import type { TKey } from "@/lib/i18n";
+
+/** Which onboarding step and label go with each profile field, so a server error can name the field. */
+const FIELD_INFO: Record<string, [(typeof SECTIONS)[number], TKey]> = {
+  name: ["about", "name"], language: ["about", "language"], birthDate: ["about", "birth_date"], sex: ["about", "sex"],
+  heightCm: ["about", "height"], startWeightKg: ["about", "start_weight"], startDate: ["about", "start_date"],
+  goals: ["goals", "goals"], goalNotes: ["goals", "goal_notes"], beautyGoals: ["goals", "beauty_goals"], waterGoalMl: ["goals", "water_goal"],
+  proteinGoalG: ["goals", "protein_goal"], stepsGoal: ["goals", "steps_goal"], sleepGoalH: ["goals", "sleep_goal"],
+  dietary: ["food", "dietary"], dietaryNotes: ["food", "dietary_notes"], trackCalories: ["food", "track_calories"],
+  keyDates: ["dates", "date"], trainingDays: ["training", "training_days"], experience: ["training", "experience"],
+  equipment: ["training", "equipment"], tracksCycle: ["training", "tracks_cycle"], cycleLength: ["training", "cycle_length"],
+  periodLength: ["training", "period_length"], remindersOn: ["training", "reminders"],
+};
 
 export default function Welcome() {
   const { ready, email, profile, lang, t, setProfile } = useApp();
@@ -29,7 +42,13 @@ export default function Welcome() {
       const r = await api<{ profile: Profile }>("/api/profile", { method: "PUT", body: clean(p! as unknown as Record<string, unknown>) });
       setProfile(r.profile);
       router.replace("/today");
-    } catch { setErr(t("err_invalid")); setBusy(false); }
+    } catch (e) {
+      setBusy(false);
+      const field = (e as { data?: { issues?: { path?: (string | number)[] }[] } }).data?.issues?.[0]?.path?.[0];
+      const where = typeof field === "string" ? FIELD_INFO[field] : undefined;
+      if (where) { setStep(SECTIONS.indexOf(where[0])); setErr(`${t("err_invalid")} ${t("err_field")} ${t(where[1])}`); }
+      else setErr(t("err_invalid"));
+    }
   }
 
   if (!p) return null;

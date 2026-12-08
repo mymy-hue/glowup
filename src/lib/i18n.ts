@@ -6,7 +6,7 @@ const en = {
   login: "Sign in", signup: "Create account", logout: "Sign out", email: "Email", password: "Password",
   password_hint: "At least 10 characters", have_account: "Already have an account?", no_account: "New here?",
   err_wrong: "Email or password is incorrect.", err_exists: "An account already exists with this email.",
-  err_too_many: "Too many attempts. Please wait a few minutes.", err_invalid: "Please check the fields.", err_generic: "Something went wrong. Please try again.",
+  err_too_many: "Too many attempts. Please wait a few minutes.", err_invalid: "Please check the fields.", err_field: "Field:", err_session: "Your session has expired. Please sign in again.", err_generic: "Something went wrong. Please try again.",
   privacy_note: "Your health data is encrypted and only visible to you. Export or delete it at any time.",
   // nav
   nav_today: "Today", nav_coach: "Coach", nav_food: "Food", nav_water: "Hydration", nav_fitness: "Fitness", nav_cycle: "Cycle",
@@ -133,7 +133,7 @@ const fr: Dict = {
   login: "Se connecter", signup: "Créer un compte", logout: "Se déconnecter", email: "E-mail", password: "Mot de passe",
   password_hint: "Au moins 10 caractères", have_account: "Déjà un compte ?", no_account: "Nouvelle ici ?",
   err_wrong: "E-mail ou mot de passe incorrect.", err_exists: "Un compte existe déjà avec cet e-mail.",
-  err_too_many: "Trop de tentatives. Patientez quelques minutes.", err_invalid: "Veuillez vérifier les champs.", err_generic: "Un problème est survenu. Réessayez.",
+  err_too_many: "Trop de tentatives. Patientez quelques minutes.", err_invalid: "Veuillez vérifier les champs.", err_field: "Champ :", err_session: "Votre session a expiré. Reconnectez-vous.", err_generic: "Un problème est survenu. Réessayez.",
   privacy_note: "Vos données de santé sont chiffrées et visibles uniquement par vous. Exportez-les ou supprimez-les à tout moment.",
   nav_today: "Aujourd'hui", nav_coach: "Coach", nav_food: "Alimentation", nav_water: "Hydratation", nav_fitness: "Sport", nav_cycle: "Cycle",
   nav_beauty: "Beauté", nav_occasions: "Événements", nav_progress: "Progrès", nav_journal: "Journal", nav_settings: "Réglages", nav_more: "Plus",

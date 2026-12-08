@@ -17,6 +17,13 @@ export default function Landing() {
     if (ready && email) router.replace(profile ? "/today" : "/welcome");
   }, [ready, email, profile, router]);
 
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("expired")) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setErr(t("err_session")); setMode("login");
+    }
+  }, [t]);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setErr(""); setBusy(true);
