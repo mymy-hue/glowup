@@ -30,6 +30,11 @@ function fmtWorkout(w: Entry<WorkoutData>) {
 }
 
 /** Builds the per-turn context block the coach sees: today's data, cycle, plans and recent history. */
+const ACTIVITY_NAMES: Record<string, string> = {
+  gym: "gym", home: "home workouts", reformer: "reformer Pilates studio", dumbbells: "dumbbells", bands: "resistance bands",
+  belly_dance: "belly dance", pickleball: "pickleball", ems: "EMS (electrical muscle stimulation) training, max once a week", trampoline: "trampoline fitness", walking: "walking",
+};
+
 export function buildCoachContext(uid: string, profile: Profile): string {
   const tz = profile.timezone;
   const today = todayIn(tz);
@@ -70,7 +75,7 @@ export function buildCoachContext(uid: string, profile: Profile): string {
   if (profile.beautyGoals) lines.push(`Beauty & self-care goals: ${profile.beautyGoals}`);
   lines.push(`Dietary needs: ${profile.dietary.join(", ") || "none"}${profile.dietaryNotes ? ` (${profile.dietaryNotes})` : ""}.`);
   lines.push(`Reference targets: protein ~${pTarget} g/day, water ~${profile.waterGoalMl} ml, ${profile.stepsGoal} steps, ${profile.sleepGoalH} h sleep. Calorie tracking ${profile.trackCalories ? "on" : "off (do not volunteer calorie numbers unless asked)"}.`);
-  lines.push(`Training: ${profile.trainingDays} days/week, ${profile.experience}, equipment: ${profile.equipment.join(", ") || "unspecified"}.`);
+  lines.push(`Training: ${profile.trainingDays} days/week, ${profile.experience}, trains at / enjoys: ${profile.equipment.map((e) => ACTIVITY_NAMES[e] ?? e).join(", ") || "unspecified"}.`);
   const kd = profile.keyDates.map((k) => ({ ...k, next: nextOccurrence(k.date, today, !!k.recurring || k.kind === "birthday") }))
     .filter((k) => k.next >= today).map((k) => `${k.label} on ${k.next} (in ${diffDays(k.next, today)} days)`);
   if (kd.length) lines.push(`Key dates: ${kd.join("; ")}.`);

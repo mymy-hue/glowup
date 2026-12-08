@@ -18,6 +18,9 @@ export function ExerciseArt({ pattern, size = 72 }: { pattern: Pattern; size?: n
     plank: <>{head(18, 62)}<path {...s} d="M24 66 L84 80 L88 90 M28 68 L28 86 L40 86" /></>,
     pilates: <><rect x="10" y="78" width="80" height="8" rx="4" fill="#f3cfc3" />{head(22, 70)}<path {...s} d="M28 72 L52 72 L66 56 L84 50 M52 72 L66 62 L84 58 M34 72 L40 58" /></>,
     walk: <>{head(50, 18)}<path {...s} d="M50 25 L48 54 L60 72 L58 90 M48 54 L40 72 L32 88 M49 32 L60 46 M49 32 L38 46" /></>,
+    dance: <>{head(50, 20)}<path {...s} d="M50 27 L52 50 L44 62 L48 90 M44 62 L60 72 L56 90 M51 34 C40 30 34 22 36 12 M51 34 C62 30 68 24 66 14" /><path d="M40 60 Q52 66 64 58" stroke="#e8707f" strokeWidth="2" fill="none" strokeLinecap="round" /></>,
+    racket: <>{head(42, 22)}<path {...s} d="M42 29 L44 56 L34 72 L30 90 M44 56 L56 70 L60 90 M43 36 L60 40 L70 32 M43 36 L30 48" /><ellipse cx="76" cy="26" rx="7" ry="9" fill="#f3cfc3" stroke="#b07a52" strokeWidth="2.5" /><circle cx="84" cy="44" r="3" fill="#d9a066" /></>,
+    jump: <><path d="M14 86 Q50 96 86 86" stroke="#e7b39f" strokeWidth="4" fill="none" strokeLinecap="round" />{head(50, 14)}<path {...s} d="M50 21 L50 48 L40 62 L44 74 M50 48 L60 62 L56 74 M50 28 L34 18 M50 28 L66 18" /></>,
     stretch: <>{head(50, 22)}<path {...s} d="M50 29 L50 60 L40 90 M50 60 L62 90 M50 36 L32 18 M50 36 L68 18" /></>,
   };
   return (

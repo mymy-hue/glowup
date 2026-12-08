@@ -1,6 +1,6 @@
 import type { CheckinData, CycleData, Lang } from "./types";
 
-export type Pattern = "squat" | "hinge" | "lunge" | "bridge" | "push" | "pull" | "press" | "row" | "core" | "plank" | "pilates" | "walk" | "stretch";
+export type Pattern = "squat" | "hinge" | "lunge" | "bridge" | "push" | "pull" | "press" | "row" | "core" | "plank" | "pilates" | "walk" | "stretch" | "dance" | "racket" | "jump";
 
 export type Exercise = {
   id: string;
@@ -101,6 +101,18 @@ export const EXERCISES: Exercise[] = [
   ex("outdoor_walk", "walk", "Outdoor walk", "Marche en extérieur",
     ["Comfortable brisk pace", "Relaxed shoulders", "Enjoy daylight"],
     ["Rythme soutenu et confortable", "Épaules détendues", "Profitez de la lumière du jour"], 1, "30-60 min", false),
+  ex("belly_dance", "dance", "Belly dance class", "Cours de danse orientale",
+    ["Soft knees, tall spine", "Isolate hips and chest, shoulders relaxed", "Small controlled moves first, bigger as you warm up"],
+    ["Genoux souples, colonne grandie", "Isolez bassin et poitrine, épaules détendues", "Petits mouvements contrôlés d'abord, plus amples ensuite"], 1, "45-60 min", false),
+  ex("pickleball", "racket", "Pickleball", "Pickleball",
+    ["Warm up ankles, hips and shoulders first", "Ready stance: knees bent, paddle up", "Short steps, don't lunge for every ball"],
+    ["Échauffez chevilles, hanches et épaules", "Position prête : genoux fléchis, raquette haute", "Petits pas, ne vous jetez pas sur chaque balle"], 1, "45-90 min", false),
+  ex("ems_session", "squat", "EMS training session", "Séance EMS",
+    ["Only with a certified coach, intensity they set", "At most one session a week, with recovery days around it", "Drink well before and after, skip it if unwell, pregnant or with a pacemaker"],
+    ["Uniquement avec un coach certifié, qui règle l'intensité", "Au maximum une séance par semaine, avec de la récupération autour", "Buvez bien avant et après ; évitez si malade, enceinte ou avec un pacemaker"], 1, "20 min", false),
+  ex("trampoline", "jump", "Trampoline fitness", "Trampoline fitness",
+    ["Land softly through the whole foot", "Core lightly engaged, tall posture", "Take breaks, empty your bladder before"],
+    ["Réception douce sur tout le pied", "Centre légèrement engagé, posture droite", "Faites des pauses, allez aux toilettes avant"], 1, "30-45 min", false),
   ex("mobility_flow", "stretch", "Mobility & stretching flow", "Mobilité et étirements",
     ["Cat-cow, hip flexor stretch, thoracic rotations", "Slow breathing", "No pain, only gentle tension"],
     ["Chat-vache, étirement fléchisseurs, rotations thoraciques", "Respiration lente", "Pas de douleur, tension douce"], 1, "15-20 min", false),
@@ -120,12 +132,34 @@ export const TEMPLATES: Template[] = [
   { id: "full_body", category: "full", name: { en: "Full body", fr: "Corps complet" }, durationMin: 50, exercises: ["goblet_squat", "rdl", "db_row", "pushup", "walking_lunge", "plank"] },
   { id: "reformer", category: "pilates", name: { en: "Reformer Pilates", fr: "Pilates reformer" }, durationMin: 50, exercises: ["reformer_footwork", "reformer_hundred", "reformer_bridge", "reformer_rowing", "reformer_side_leg"] },
   { id: "walk", category: "cardio", name: { en: "Walking / treadmill", fr: "Marche / tapis" }, durationMin: 40, exercises: ["incline_walk"] },
+  { id: "belly_dance", category: "dance", name: { en: "Belly dance", fr: "Danse orientale" }, durationMin: 60, exercises: ["belly_dance", "mobility_flow"] },
+  { id: "pickleball", category: "sport", name: { en: "Pickleball", fr: "Pickleball" }, durationMin: 60, exercises: ["pickleball"] },
+  { id: "ems", category: "ems", name: { en: "EMS session", fr: "Séance EMS" }, durationMin: 20, exercises: ["ems_session"] },
+  { id: "trampoline", category: "jump", name: { en: "Trampoline", fr: "Trampoline" }, durationMin: 40, exercises: ["trampoline"] },
+  { id: "outdoor_walk", category: "cardio", name: { en: "Outdoor walk", fr: "Marche en extérieur" }, durationMin: 45, exercises: ["outdoor_walk"] },
   { id: "rest", category: "rest", name: { en: "Rest & recovery", fr: "Repos & récupération" }, durationMin: 20, exercises: ["mobility_flow", "chest_opener", "outdoor_walk"] },
 ];
 export const TEMPLATE_BY_ID = Object.fromEntries(TEMPLATES.map((t) => [t.id, t]));
 
-/** Default weekly split based on training days. Index 0 = Monday. */
-export function suggestedWeek(days: number): string[] {
+/** Activities from the profile ("Where do you train?") that have their own session template. */
+const ACTIVITY_TEMPLATE: Record<string, string> = { belly_dance: "belly_dance", pickleball: "pickleball", ems: "ems", trampoline: "trampoline", walking: "outdoor_walk" };
+
+/** Weekly split based on training days and the person's activities. Index 0 = Monday. */
+export function suggestedWeek(days: number, equipment: string[] = []): string[] {
+  const week = baseWeek(days).slice();
+  if (equipment.length && !equipment.includes("reformer")) for (let i = 0; i < 7; i++) if (week[i] === "reformer") week[i] = "core";
+  const extras = equipment.map((e) => ACTIVITY_TEMPLATE[e]).filter(Boolean);
+  // EMS at most once a week; others fill the walk slots, then a rest day if there are more activities than walks.
+  const slots = [...week.keys()].filter((i) => week[i] === "walk");
+  const restSlots = [...week.keys()].filter((i) => week[i] === "rest" && i !== 6);
+  extras.forEach((tpl, n) => {
+    const i = slots[n] ?? restSlots[n - slots.length];
+    if (i != null) week[i] = tpl;
+  });
+  return week;
+}
+
+function baseWeek(days: number): string[] {
   const plans: Record<number, string[]> = {
     2: ["full_body", "walk", "rest", "full_body", "walk", "reformer", "rest"],
     3: ["lower_glutes", "walk", "upper_back", "rest", "full_body", "walk", "rest"],

@@ -59,7 +59,7 @@ export default function FitnessPage() {
   }
 
   async function planWeek() {
-    const split = suggestedWeek(profile?.trainingDays ?? 3);
+    const split = suggestedWeek(profile?.trainingDays ?? 3, profile?.equipment ?? []);
     for (let i = 0; i < 7; i++) {
       const d = week[i];
       if (d < today || (all ?? []).some((w) => w.date === d)) continue;

@@ -18,7 +18,7 @@ export function defaultProfile(lang: "en" | "fr"): Profile {
 export const SECTIONS = ["about", "goals", "food", "dates", "training"] as const;
 export type Section = (typeof SECTIONS)[number];
 
-const EQUIPMENT = ["gym", "home", "reformer", "dumbbells", "bands"];
+const EQUIPMENT = ["gym", "home", "reformer", "dumbbells", "bands", "belly_dance", "pickleball", "ems", "trampoline", "walking"];
 
 export function ProfileSection({ section, p, set }: { section: Section; p: Profile; set: (p: Profile) => void }) {
   const { t, setLang } = useApp();
