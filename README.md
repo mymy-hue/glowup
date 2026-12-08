@@ -44,6 +44,13 @@ npm run build && npm start
 
 Serve it over HTTPS. Back up `DATA_DIR` and keep `DATA_ENCRYPTION_KEY` safe.
 
+### Railway (recommended)
+
+1. New project, Deploy from GitHub repo, pick this repository (the included `Dockerfile` and `railway.json` are used automatically).
+2. Add a **Volume** to the service, mounted at `/data`.
+3. Variables: `ANTHROPIC_API_KEY`, `DATA_ENCRYPTION_KEY` (`openssl rand -base64 32`), `DATA_DIR=/data`.
+4. Settings, Networking, Generate Domain. Open it and create your account.
+
 ## Tech
 
 Next.js 16 (App Router), React 19, Tailwind CSS 4, SQLite (better-sqlite3), Zod, Anthropic TypeScript SDK (`claude-opus-5-5`, streaming, tool use for journal logging, structured output for photo estimates).
